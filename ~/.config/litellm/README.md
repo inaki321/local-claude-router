@@ -8,6 +8,7 @@ provider by `model_name`, translating to OpenAI format only where required.
 | `deepseek-v4-flash`, `deepseek-v4-pro` | DeepSeek direct | Anthropic |
 | `openai/gpt-oss-120b`, `google/gemma-…:free`, … | OpenRouter | native provider |
 | `lithos-kimi-k3` | LithosAI | OpenAI, translated |
+| `glm-5-3`, `glm-5-3-flash`, `deepseek-v4-flash-50x`, `qwen3.8-27b-bf16` | 50x | OpenAI, translated |
 
 Shortcuts live in `router_settings.model_group_alias` (`ds`, `kimi`, `gemma`, …).
 Claude Code's picker comes from `modelPicker` in settings, not from this file.
@@ -85,9 +86,9 @@ claude --settings '{"env":{"ANTHROPIC_BASE_URL":"http://127.0.0.1:4000",
 ```yaml
 - model_name: glm-5-3
   litellm_params:
-    model: openai/glm-5.3
-    api_base: https://api.lithosai.cloud/v1
-    api_key: os.environ/LITHOSAI_API_KEY
+    model: openai/zai-org/GLM-5.3
+    api_base: https://api.ai.50x.energy/v1
+    api_key: os.environ/FIFTYX_API_KEY
 ```
 
 ```bash

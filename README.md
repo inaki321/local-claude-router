@@ -8,6 +8,7 @@ only knows the local endpoint and a model name.
 claude -> 127.0.0.1:4000 (LiteLLM) --+-> DeepSeek    api.deepseek.com/anthropic
                                      +-> OpenRouter  openrouter.ai
                                      +-> LithosAI    api.lithosai.cloud/v1 (translated)
+                                     +-> 50x         api.ai.50x.energy/v1 (translated)
 ```
 
 ## local alias to run first ollama and then claude (litellm already starts at boot)
@@ -89,16 +90,16 @@ Add a model in `~/.config/litellm/config.yaml`:
 ```yaml
 - model_name: glm-5-3
   litellm_params:
-    model: openai/glm-5.3
-    api_base: https://api.lithosai.cloud/v1
-    api_key: os.environ/LITHOSAI_API_KEY
+    model: openai/zai-org/GLM-5.3
+    api_base: https://api.ai.50x.energy/v1
+    api_key: os.environ/FIFTYX_API_KEY
 ```
 
 ```bash
 systemctl --user restart claude-litellm
 ```
 
-Optional: add `{"model":"glm-5-3","label":"GLM 5.3","description":"LithosAI"}`
+Optional: add `{"model":"glm-5-3","label":"GLM 5.3","description":"50x"}`
 to `modelPicker.options` to show it in the picker.
 
 ## Service

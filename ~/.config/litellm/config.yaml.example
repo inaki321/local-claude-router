@@ -3,6 +3,7 @@
 #   claude -> this proxy :4000 --+-> api.deepseek.com/anthropic   (passthrough)
 #                                +-> openrouter                   (native provider)
 #                                +-> api.lithosai.cloud/v1        (translated)
+#                                +-> api.ai.50x.energy/v1         (translated)
 #
 # model_list names intentionally match the strings already used in
 # ~/.claude/settings.json, so /model and the modelPicker are unchanged.
@@ -60,6 +61,37 @@ model_list:
       api_base: https://api.lithosai.cloud/v1
       api_key: os.environ/LITHOSAI_API_KEY
 
+  # --- 50x (OpenAI-compatible, translated) ---
+  # USD per 1M tokens. Reasoning is required for GLM 5.3; do not disable it.
+  # 1,048,576-token context for both DeepSeek and GLM (prompt + output share it).
+  - model_name: glm-5-3
+    litellm_params:
+      model: openai/zai-org/GLM-5.3
+      api_base: https://api.ai.50x.energy/v1
+      api_key: os.environ/FIFTYX_API_KEY
+      # $0.18 in / $0.162 cached / $1.62 out, 131,072 max output
+
+  - model_name: glm-5-3-flash
+    litellm_params:
+      model: openai/zai-org/GLM-5.3-Flash
+      api_base: https://api.ai.50x.energy/v1
+      api_key: os.environ/FIFTYX_API_KEY
+      # $0.08 in / $0.016 cached / $0.27 out, 1M context, 131,072 max output
+
+  - model_name: deepseek-v4-flash-50x
+    litellm_params:
+      model: openai/deepseek-ai/DeepSeek-V4.1-Flash-1017
+      api_base: https://api.ai.50x.energy/v1
+      api_key: os.environ/FIFTYX_API_KEY
+      # $0.076 in / $0.0015 cached / $0.285 out, 1M context
+
+  - model_name: qwen3.8-27b-bf16
+    litellm_params:
+      model: openai/qwen3.8-27b-bf16
+      api_base: https://api.ai.50x.energy/v1
+      api_key: os.environ/FIFTYX_API_KEY
+      # $0.04 in / $0.01 cached / $0.30 out, 229,376-token context
+
   # --- Ollama (local) ---
   # num_ctx is per request and overrides the unit's OLLAMA_CONTEXT_LENGTH.
   # The 4B gets 80k: Claude Code's system prompt + tool definitions is ~35k
@@ -109,6 +141,10 @@ router_settings:
     lightning: { model: nvidia/nemotron-3.5-lightning:free, hidden: true }
     gpt-oss:  { model: openai/gpt-oss-120b, hidden: true }
     lith:     { model: deepseek-v4-flash-lith, hidden: true }
+    glm:       { model: glm-5-3, hidden: true }
+    glm-flash: { model: glm-5-3-flash, hidden: true }
+    ds50x:     { model: deepseek-v4-flash-50x, hidden: true }
+    qwen38:    { model: qwen3.8-27b-bf16, hidden: true }
     qwen2.5:     { model: qwen2.5-coder-1.5b, hidden: true }
     qwen7b:      { model: qwen2.5-coder-7b, hidden: true }
     qwen4b:      { model: qwen3-4b-instruct-2507, hidden: true }

@@ -41,6 +41,26 @@
         "description": "LithosAI via LiteLLM"
       },
       {
+        "model": "glm-5-3",
+        "label": "GLM 5.3",
+        "description": "50x - 1M context, reasoning required"
+      },
+      {
+        "model": "glm-5-3-flash",
+        "label": "GLM 5.3 Flash",
+        "description": "50x - 1M context, cheaper"
+      },
+      {
+        "model": "deepseek-v4-flash-50x",
+        "label": "DeepSeek V4.1 Flash (50x)",
+        "description": "50x - 1M context, cheapest"
+      },
+      {
+        "model": "qwen3.8-27b-bf16",
+        "label": "Qwen3.8 27B (50x)",
+        "description": "50x - 229k context"
+      },
+      {
         "model": "google/gemma-4-26b-a4b-it:free",
         "label": "Gemma 4 26B (free)",
         "description": "OpenRouter free tier - daily limit"

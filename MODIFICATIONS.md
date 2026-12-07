@@ -7,6 +7,24 @@ This file is the record of every change made to the live system so the setup
 can be audited or rolled back. The repo is the canonical source; the live
 copies are deployed by `install.sh`.
 
+## 2026-12-07: 50x provider and models added
+
+- `~/.config/litellm/config.yaml`: added four `openai/` deployments at
+  `https://api.ai.50x.energy/v1` (key `os.environ/FIFTYX_API_KEY`):
+  `glm-5-3` (`zai-org/GLM-5.3`, 1M ctx, 131k out, reasoning required),
+  `glm-5-3-flash`, `deepseek-v4-flash-50x`
+  (`deepseek-ai/DeepSeek-V4.1-Flash-1017`), `qwen3.8-27b-bf16` (229k ctx).
+  Aliases: `glm`, `glm-flash`, `ds50x`, `qwen38`.
+- `~/.config/litellm/env`: added `FIFTYX_API_KEY=` **empty**; the key was not
+  available on this machine yet and must be filled in before the 50x models
+  will answer.
+- `~/.claude/settings.json`: added the four models to `modelPicker.options`.
+- Service restarted; `/health/liveliness` returns 200 and startup lists the
+  new models.
+- Backups: `~/.config/litellm/config.yaml.bak-20261207-124708`,
+  `~/.config/litellm/env.bak-20261207-124708`,
+  `~/.claude/settings.json.bak-20261207-124708`.
+
 ## 2026-11-05: Ollama local models fixed
 
 The live Ollama was a manually started `ollama serve` (PID 9000, started
