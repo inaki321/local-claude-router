@@ -90,6 +90,9 @@ model_list:
       model: openai/qwen3.8-27b-bf16
       api_base: https://api.ai.50x.energy/v1
       api_key: os.environ/FIFTYX_API_KEY
+      # qwen's enum is xhigh/medium/low; Claude Code sends "high" -> 400.
+      # Drop the tier so 50x applies its xhigh default.
+      additional_drop_params: ["reasoning_effort"]
       # $0.04 in / $0.01 cached / $0.30 out, 229,376-token context
 
   # --- Ollama (local) ---

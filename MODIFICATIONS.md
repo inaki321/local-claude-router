@@ -21,6 +21,10 @@ copies are deployed by `install.sh`.
 - `~/.claude/settings.json`: added the four models to `modelPicker.options`.
 - Service restarted; `/health/liveliness` returns 200 and startup lists the
   new models.
+- Fix: qwen3.8-27b-bf16 accepts only `xhigh`/`medium`/`low`, but Claude Code's
+  thinking budget maps to `high` (400 `Unexpected reasoning effort high`).
+  Added `additional_drop_params: ["reasoning_effort"]` to that deployment
+  only, so 50x falls back to its `xhigh` default. Restarted.
 - Backups: `~/.config/litellm/config.yaml.bak-20261207-124708`,
   `~/.config/litellm/env.bak-20261207-124708`,
   `~/.claude/settings.json.bak-20261207-124708`.
